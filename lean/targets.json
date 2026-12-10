@@ -24,6 +24,30 @@
           "value": "若答案为肯定，结合定理 4.2，就能得到有限 Clifford 半群的 DSC 系数随底半格的大小增长而一致趋于零。"
         }
       },
+      "review": {
+        "boundary_cases": "The paper uses nonempty semigroups. A singleton contributes coefficient one. The relation counts have positive denominator. Allowing cutoff zero gives the same target as allowing only positive cutoffs, since any zero cutoff can be increased to one.",
+        "correspondence": {
+          "conclusion": "For every positive rational tolerance there exists a cutoff such that every nonempty finite meet-semilattice of cardinality at least that cutoff has DSC coefficient strictly below the tolerance.",
+          "correspondence": "The target quantifies over the same carriers and cutoffs. The relation predicate expands to reflexivity and closure under coordinatewise meet, the numerator adds Equivalence, and rational division precedes the strict comparison.",
+          "definitions": "Section 1 defines diagonal subsemigroups as reflexive compatible relations, congruences as compatible equivalence relations, and the finite DSC coefficient as the cardinality ratio of these two sets with congruences in the numerator.",
+          "hypotheses": "The carrier is a nonempty finite meet-semilattice, regarded as a semigroup with meet as its sole basic operation. The tolerance is a positive rational and the cutoff is a natural number that precedes the choice of semilattice.",
+          "reviewer": "site-review-NE-lvsfzIM4yrn3Y4Pjn4Mf6qvgBaJ90fsxWAswdhJk",
+          "scope": "The registration covers the asymptotic clause of the comparison paragraph. The preceding question about the set of all possible coefficient values has its own scope. Theorem 4.2 supplies the motivating application to Clifford semigroups.",
+          "source_statement": "The comparison paragraph in arXiv:2602.17286v2, Section 4, p. 15, reports that examples suggest convergence to zero as the size of the semilattice increases. The frozen manuscript states the affirmative uniform interpretation as a question."
+        },
+        "dependencies": "Target.lean imports Mathlib and uses its semilattice, finiteness, equivalence, cardinality and rational APIs. It defines both the relation test and the coefficient in the frozen file. Theorems 3.4 and 4.2 serve as paper context.",
+        "domains": "SemilatticeInf supplies the meet on Y. The associated semigroup uses the associative, commutative and idempotent meet operation. Finite carriers admit copies in Type, with cardinalities and both relation classes preserved under semilattice isomorphism.",
+        "evidence": {
+          "audit_sha256": "ba259068aa4495f2ad9e58feda93f45ba41fc2a3906036dc573e8bc8d85ef732",
+          "owner_pull_request": 1,
+          "proposal_sha256": "658774f1a2b7952ec99e69aa5b0cb48544967fc559277cd47cdb761057a2707f"
+        },
+        "nonvacuity": "Equality supplies a diagonal subsemigroup and a congruence on each carrier. Finite chains under minimum realize every positive carrier size, so the universal assertion still has instances above any proposed cutoff.",
+        "preparer": "site-publication-aba53a158be88d9a69180b6bad4990f25f776b94",
+        "reviewer": "site-review-NE-lvsfzIM4yrn3Y4Pjn4Mf6qvgBaJ90fsxWAswdhJk",
+        "source_sha256": "da7b9048ba75c633336ebc5781d7d787275f3b7e7713c627da3226a46e7f8852",
+        "target_digest": "21ab540769fe0368eeaaf3e08d9d75faaf8bcb3e3f0e22ee362505431c749ed8"
+      },
       "source": {
         "authors": [
           "Callum Barber",
@@ -35,7 +59,7 @@
         "revision": "aba53a158be88d9a69180b6bad4990f25f776b94",
         "sha256": "da7b9048ba75c633336ebc5781d7d787275f3b7e7713c627da3226a46e7f8852"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "21ab540769fe0368eeaaf3e08d9d75faaf8bcb3e3f0e22ee362505431c749ed8"
     }
   }

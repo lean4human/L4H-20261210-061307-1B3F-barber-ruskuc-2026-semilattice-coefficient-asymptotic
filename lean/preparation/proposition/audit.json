@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Singletons are included. Transport to a finite ordinal preserves both relation counts and the size.",
+      "clause": "finite-meet-semilattice",
+      "conclusion": "The single chosen cutoff governs all carriers of this kind whose cardinality reaches the cutoff.",
+      "definitions": "A semilattice product induces the order by x ≤ y when x meet y equals x. The product is its meet in that order.",
+      "dependencies": "This domain uses the Mathlib SemilatticeInf, Finite and Nonempty classes.",
+      "hypotheses": "The Lean instance requirements implement the nonempty finite carrier and the meet-semilattice structure.",
+      "nonvacuity": "Finite chains with meet given by minimum provide examples of all positive sizes.",
+      "quantifiers": "The target ranges over every carrier and meet-semilattice instance after the threshold has been chosen.",
+      "scope_and_credit": "Section 1 specifies a multiplication-only semigroup signature, and the comparison paragraph in Section 4 takes Y to be a semilattice.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The compatibility clause also applies to pairs whose coordinates coincide and to repeated input pairs.",
+      "clause": "diagonal-subsemigroup",
+      "conclusion": "Lean expresses the conjunction of the two pair-membership premises as successive implications, with the meet pair as the conclusion.",
+      "definitions": "Membership of two pairs yields membership of their product in the direct square with coordinatewise meet.",
+      "dependencies": "The local predicate uses only the binary relation, logical connectives and the Mathlib meet operation.",
+      "hypotheses": "Reflexivity and compatibility with the sole basic operation are the requirements imposed on the binary relation.",
+      "nonvacuity": "Equality and the total relation each satisfy reflexivity and compatibility on every such carrier.",
+      "quantifiers": "Reflexivity ranges over every x in Y. Compatibility ranges independently over four elements x, y, u and v.",
+      "scope_and_credit": "Barber and Ruškuc define diagonal subalgebras in Section 1, p. 1. The proof obligation uses their specialization to a meet product.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For a singleton, equality and the total relation coincide and there is exactly one congruence.",
+      "clause": "semigroup-congruence",
+      "conclusion": "The members of the Lean numerator subtype are precisely the paper’s semigroup congruences on Y.",
+      "definitions": "Equivalence supplies reflexivity, symmetry and transitivity, and the diagonal predicate supplies the meet compatibility.",
+      "dependencies": "The numerator uses Mathlib Equivalence and the local predicate barberRuskucIsDiagonal.",
+      "hypotheses": "The reflexivity tested by the diagonal predicate is already part of Equivalence, so the joint test is equivalent to compatible equivalence.",
+      "nonvacuity": "Equality is a compatible equivalence on every meet-semilattice, ensuring a positive congruence count.",
+      "quantifiers": "Each binary relation on Y is counted in the numerator exactly when it satisfies the subtype predicate.",
+      "scope_and_credit": "Barber and Ruškuc give the congruence definition in Section 1, p. 1. Compatibility here concerns the semilattice product.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The denominator is positive. On a singleton each subtype has one member and the quotient equals one.",
+      "clause": "dsc-coefficient",
+      "conclusion": "The resulting rational is the paper’s DSC coefficient, and the limiting clause compares that rational with the tolerance.",
+      "definitions": "Nat.card counts the subtypes. The casts before division make the quotient a rational, with congruences in the numerator.",
+      "dependencies": "The ratio uses Nat.card, the local relation test, Equivalence and rational division from the frozen import environment.",
+      "hypotheses": "Finiteness of the carrier makes both relation classes finite, and equality belongs to the denominator subtype.",
+      "nonvacuity": "Equality is counted in the numerator, which injects into the denominator, so the ratio is positive and at most one.",
+      "quantifiers": "For each finite semilattice the two counts range over the corresponding subtypes of all binary relations on its carrier.",
+      "scope_and_credit": "Section 1, p. 2, defines the quotient before Theorem 1.2. Theorem 4.2 uses this same ratio for the Clifford comparison.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A threshold may always be increased. Rational tolerances suffice for real convergence by density and nonnegativity of the ratio.",
+      "clause": "uniform-decay",
+      "conclusion": "The affirmative direction requires the DSC coefficient to be strictly below ε for every qualifying semilattice.",
+      "definitions": "Nat.card Y denotes carrier size and barberRuskucDscCoefficient is the rational ratio of the two relation counts.",
+      "dependencies": "The target uses the locally defined coefficient and the usual orders on ℕ and ℚ. The comparison theorems provide motivation.",
+      "hypotheses": "The hypothesis is 0 < ε and the size test is inclusive, written N ≤ Nat.card Y in Lean.",
+      "nonvacuity": "For any N there are nonempty chains of size at least N, so the size hypothesis leaves arbitrarily large examples.",
+      "quantifiers": "Lean takes every positive rational ε, then one natural N, then every eligible Y. This order makes the cutoff uniform in Y.",
+      "scope_and_credit": "Section 4, p. 15, attributes the suggested decay to examples. The frozen question records the uniform interpretation of that clause.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "658774f1a2b7952ec99e69aa5b0cb48544967fc559277cd47cdb761057a2707f",
+  "repository": "lean4human/L4H-20261210-061307-1B3F-barber-ruskuc-2026-semilattice-coefficient-asymptotic",
+  "reviewer_operation": "site-review-NE-lvsfzIM4yrn3Y4Pjn4Mf6qvgBaJ90fsxWAswdhJk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Section 1, pp. 1–2, supplies the signature, the two classes of relations, and the finite ratio. Section 4, p. 15, supplies the suggested decay as semilattice cardinality increases. The frozen README spells out the uniform reading with rational tolerances and a shared size threshold. The five anchors account for the domain, diagonal relations, congruences, quotient and limiting quantifiers. The coefficient spectrum in the preceding clause and the group question in Section 1 have separate targets.",
+  "source_digest": "da7b9048ba75c633336ebc5781d7d787275f3b7e7713c627da3226a46e7f8852",
+  "target_id": "proposition"
+}

@@ -1,0 +1,100 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $Y$ be a nonempty finite meet-semilattice.",
+      "id": "finite-meet-semilattice",
+      "lean_fragment": "∀ (Y : Type) [SemilatticeInf Y] [Finite Y] [Nonempty Y]",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A binary relation $R$ on $Y$ is a diagonal subsemigroup if it is reflexive and compatible with meet. Compatibility means that\n$$\n\\forall x,y,u,v\\in Y,\\quad (R(x,y)\\land R(u,v))\\implies R(x\\wedge u,y\\wedge v).\n$$",
+      "id": "diagonal-subsemigroup",
+      "lean_fragment": "def barberRuskucIsDiagonal {Y : Type} [SemilatticeInf Y]\n    (r : Y → Y → Prop) : Prop :=\n  (∀ x : Y, r x x) ∧\n  (∀ x y u v : Y, r x y → r u v → r (x ⊓ u) (y ⊓ v))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A semigroup congruence on $Y$ is an equivalence relation compatible with meet.",
+      "id": "semigroup-congruence",
+      "lean_fragment": "{r : Y → Y → Prop // barberRuskucIsDiagonal r ∧ Equivalence r}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $\\operatorname{Diag}(Y)$ for the set of diagonal subsemigroups and $\\operatorname{Cong}(Y)$ for the set of semigroup congruences. Define the DSC coefficient by\n$$\n\\chi(Y)=\\frac{|\\operatorname{Cong}(Y)|}{|\\operatorname{Diag}(Y)|}.\n$$",
+      "id": "dsc-coefficient",
+      "lean_fragment": "noncomputable def barberRuskucDscCoefficient (Y : Type) [SemilatticeInf Y] : ℚ :=\n  (Nat.card {r : Y → Y → Prop // barberRuskucIsDiagonal r ∧ Equivalence r} : ℚ) /\n    (Nat.card {r : Y → Y → Prop // barberRuskucIsDiagonal r} : ℚ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does $\\chi(Y)$ tend to zero uniformly as $|Y|$ grows? Equivalently, for every rational $\\varepsilon>0$, does there exist a natural number $N$ such that every nonempty finite meet-semilattice $Y$ with $|Y|\\ge N$ satisfies $\\chi(Y)<\\varepsilon$?",
+      "id": "uniform-decay",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ ε : ℚ, 0 < ε →\n    ∃ N : ℕ, ∀ (Y : Type) [SemilatticeInf Y] [Finite Y] [Nonempty Y],\n      N ≤ Nat.card Y → barberRuskucDscCoefficient Y < ε",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-aba53a158be88d9a69180b6bad4990f25f776b94",
+  "reading": {
+    "en": {
+      "contribution": "The target makes this asymptotic question precise with a single size cutoff for each positive rational tolerance. An affirmative answer would make the bound in Theorem 4.2 uniformly small as the underlying semilattice grows.",
+      "credit": "Callum Barber and Nik Ruškuc report the asymptotic observation and prove the Clifford-semigroup comparison in arXiv:2602.17286v2, Section 4, p. 15. Their Section 1 defines both classes of relations and the coefficient.",
+      "motivation": "Theorem 4.2 bounds the DSC coefficient of a finite Clifford semigroup by the coefficient of its underlying semilattice. The examples mentioned in Section 4 suggest that the latter coefficient becomes small as the semilattice grows.",
+      "statement": "Let $Y$ be a nonempty finite meet-semilattice. A binary relation $R$ on $Y$ is a diagonal subsemigroup if it is reflexive and compatible with meet. Compatibility means that\n$$\n\\forall x,y,u,v\\in Y,\\quad (R(x,y)\\land R(u,v))\\implies R(x\\wedge u,y\\wedge v).\n$$\nA semigroup congruence on $Y$ is an equivalence relation compatible with meet. Write $\\operatorname{Diag}(Y)$ for the set of diagonal subsemigroups and $\\operatorname{Cong}(Y)$ for the set of semigroup congruences. Define the DSC coefficient by\n$$\n\\chi(Y)=\\frac{|\\operatorname{Cong}(Y)|}{|\\operatorname{Diag}(Y)|}.\n$$\n\nDoes $\\chi(Y)$ tend to zero uniformly as $|Y|$ grows? Equivalently, for every rational $\\varepsilon>0$, does there exist a natural number $N$ such that every nonempty finite meet-semilattice $Y$ with $|Y|\\ge N$ satisfies $\\chi(Y)<\\varepsilon$?",
+      "title": "Asymptotic decay of the DSC coefficient of finite semilattices (Barber–Ruškuc)"
+    },
+    "zh": {
+      "contribution": "形式目标为每个正有理误差指定一个适用于所有足够大半格的大小阈值。若命题成立，定理 4.2 中的上界将随底半格大小增长而一致趋于零。",
+      "credit": "Callum Barber 与 Nik Ruškuc 在 arXiv:2602.17286v2 第 4 节第 15 页提出这一渐近观察，并证明了有限 Clifford 半群的系数比较定理。两类关系和系数的定义见第 1 节。",
+      "motivation": "定理 4.2 用底半格的 DSC 系数控制有限 Clifford 半群的 DSC 系数。第 4 节中的例子提示，底半格的大小增长时，其系数可能趋于零。",
+      "statement": "设 $Y$ 为非空有限交半格。若 $Y$ 上的二元关系 $R$ 自反且与交运算相容，就称 $R$ 为对角子半群。相容是指\n$$\n\\forall x,y,u,v\\in Y,\\quad (R(x,y)\\land R(u,v))\\implies R(x\\wedge u,y\\wedge v).\n$$\n$Y$ 上的半群同余是与交运算相容的等价关系。分别用 $\\operatorname{Diag}(Y)$ 和 $\\operatorname{Cong}(Y)$ 表示对角子半群与半群同余的集合。定义 DSC 系数为\n$$\n\\chi(Y)=\\frac{|\\operatorname{Cong}(Y)|}{|\\operatorname{Diag}(Y)|}.\n$$\n\n随着 $|Y|$ 增大，$\\chi(Y)$ 是否一致趋于零？等价地，对每个正有理数 $\\varepsilon$，是否存在自然数 $N$，使得每个满足 $|Y|\\ge N$ 的非空有限交半格 $Y$ 都有 $\\chi(Y)<\\varepsilon$？",
+      "title": "有限半格的 DSC 系数是否一致趋于零（Barber–Ruškuc）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-061307-1B3F-barber-ruskuc-2026-semilattice-coefficient-asymptotic",
+  "review_scope": {
+    "boundary_cases": "The paper uses nonempty semigroups. A singleton contributes coefficient one. The relation counts have positive denominator. Allowing cutoff zero gives the same target as allowing only positive cutoffs, since any zero cutoff can be increased to one.",
+    "correspondence": {
+      "conclusion": "For every positive rational tolerance there exists a cutoff such that every nonempty finite meet-semilattice of cardinality at least that cutoff has DSC coefficient strictly below the tolerance.",
+      "correspondence": "The target quantifies over the same carriers and cutoffs. The relation predicate expands to reflexivity and closure under coordinatewise meet, the numerator adds Equivalence, and rational division precedes the strict comparison.",
+      "definitions": "Section 1 defines diagonal subsemigroups as reflexive compatible relations, congruences as compatible equivalence relations, and the finite DSC coefficient as the cardinality ratio of these two sets with congruences in the numerator.",
+      "hypotheses": "The carrier is a nonempty finite meet-semilattice, regarded as a semigroup with meet as its sole basic operation. The tolerance is a positive rational and the cutoff is a natural number that precedes the choice of semilattice.",
+      "reviewer": "site-review-NE-lvsfzIM4yrn3Y4Pjn4Mf6qvgBaJ90fsxWAswdhJk",
+      "scope": "The registration covers the asymptotic clause of the comparison paragraph. The preceding question about the set of all possible coefficient values has its own scope. Theorem 4.2 supplies the motivating application to Clifford semigroups.",
+      "source_statement": "The comparison paragraph in arXiv:2602.17286v2, Section 4, p. 15, reports that examples suggest convergence to zero as the size of the semilattice increases. The frozen manuscript states the affirmative uniform interpretation as a question."
+    },
+    "dependencies": "Target.lean imports Mathlib and uses its semilattice, finiteness, equivalence, cardinality and rational APIs. It defines both the relation test and the coefficient in the frozen file. Theorems 3.4 and 4.2 serve as paper context.",
+    "domains": "SemilatticeInf supplies the meet on Y. The associated semigroup uses the associative, commutative and idempotent meet operation. Finite carriers admit copies in Type, with cardinalities and both relation classes preserved under semilattice isomorphism.",
+    "nonvacuity": "Equality supplies a diagonal subsemigroup and a congruence on each carrier. Finite chains under minimum realize every positive carrier size, so the universal assertion still has instances above any proposed cutoff.",
+    "preparer": "site-publication-aba53a158be88d9a69180b6bad4990f25f776b94",
+    "reviewer": "site-review-NE-lvsfzIM4yrn3Y4Pjn4Mf6qvgBaJ90fsxWAswdhJk",
+    "source_sha256": "da7b9048ba75c633336ebc5781d7d787275f3b7e7713c627da3226a46e7f8852",
+    "target_digest": "21ab540769fe0368eeaaf3e08d9d75faaf8bcb3e3f0e22ee362505431c749ed8"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Callum Barber",
+      "Nik Ruškuc"
+    ],
+    "locator": "§4 (Conclusion and Further Questions), printed p. 15 and PDF p. 15, paragraph comparing Theorems 4.2 and 3.4, the clause beginning “examples seem to suggest that it converges to”.",
+    "path": "README.md",
+    "prior_credit": "Barber and Ruškuc report that examples suggest decay in §4, p. 15. Their Theorem 4.2 proves the bound $0<\\chi(S)\\le\\chi(Y)$ for finite Clifford semigroups $S$ over $Y$.",
+    "revision": "aba53a158be88d9a69180b6bad4990f25f776b94",
+    "sha256": "da7b9048ba75c633336ebc5781d7d787275f3b7e7713c627da3226a46e7f8852"
+  },
+  "source_digest": "da7b9048ba75c633336ebc5781d7d787275f3b7e7713c627da3226a46e7f8852",
+  "sources": {
+    "README.md": {
+      "sha256": "da7b9048ba75c633336ebc5781d7d787275f3b7e7713c627da3226a46e7f8852"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef barberRuskucIsDiagonal {Y : Type} [SemilatticeInf Y]\n    (r : Y → Y → Prop) : Prop :=\n  (∀ x : Y, r x x) ∧\n  (∀ x y u v : Y, r x y → r u v → r (x ⊓ u) (y ⊓ v))\n\nnoncomputable def barberRuskucDscCoefficient (Y : Type) [SemilatticeInf Y] : ℚ :=\n  (Nat.card {r : Y → Y → Prop // barberRuskucIsDiagonal r ∧ Equivalence r} : ℚ) /\n    (Nat.card {r : Y → Y → Prop // barberRuskucIsDiagonal r} : ℚ)\n\ndef wishpool_target_prop : Prop :=\n  ∀ ε : ℚ, 0 < ε →\n    ∃ N : ℕ, ∀ (Y : Type) [SemilatticeInf Y] [Finite Y] [Nonempty Y],\n      N ≤ Nat.card Y → barberRuskucDscCoefficient Y < ε\n",
+    "state": "preparing",
+    "target_digest": "21ab540769fe0368eeaaf3e08d9d75faaf8bcb3e3f0e22ee362505431c749ed8"
+  },
+  "target_id": "proposition"
+}

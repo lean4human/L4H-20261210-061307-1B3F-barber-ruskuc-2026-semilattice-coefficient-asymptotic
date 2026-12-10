@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-061307-1B3F-barber-ruskuc-2026-semilattice-coefficient-asymptotic",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $Y$ be a nonempty finite meet-semilattice. A binary relation $R$ on $Y$ is a diagonal subsemigroup if it is reflexive and compatible with meet. Compatibility means that\n$$\n\\forall x,y,u,v\\in Y,\\quad (R(x,y)\\land R(u,v))\\implies R(x\\wedge u,y\\wedge v).\n$$\nA semigroup congruence on $Y$ is an equivalence relation compatible with meet. Write $\\operatorname{Diag}(Y)$ for the set of diagonal subsemigroups and $\\operatorname{Cong}(Y)$ for the set of semigroup congruences. Define the DSC coefficient by\n$$\n\\chi(Y)=\\frac{|\\operatorname{Cong}(Y)|}{|\\operatorname{Diag}(Y)|}.\n$$\n\nDoes $\\chi(Y)$ tend to zero uniformly as $|Y|$ grows? Equivalently, for every rational $\\varepsilon>0$, does there exist a natural number $N$ such that every nonempty finite meet-semilattice $Y$ with $|Y|\\ge N$ satisfies $\\chi(Y)<\\varepsilon$?",
+          "title": "Asymptotic decay of the DSC coefficient of finite semilattices (Barber–Ruškuc)",
+          "value": "An affirmative answer would give a vanishing uniform upper bound for the DSC coefficient of finite Clifford semigroups as the size of their underlying semilattice grows, by Theorem 4.2."
+        },
+        "zh": {
+          "statement": "设 $Y$ 为非空有限交半格。若 $Y$ 上的二元关系 $R$ 自反且与交运算相容，就称 $R$ 为对角子半群。相容是指\n$$\n\\forall x,y,u,v\\in Y,\\quad (R(x,y)\\land R(u,v))\\implies R(x\\wedge u,y\\wedge v).\n$$\n$Y$ 上的半群同余是与交运算相容的等价关系。分别用 $\\operatorname{Diag}(Y)$ 和 $\\operatorname{Cong}(Y)$ 表示对角子半群与半群同余的集合。定义 DSC 系数为\n$$\n\\chi(Y)=\\frac{|\\operatorname{Cong}(Y)|}{|\\operatorname{Diag}(Y)|}.\n$$\n\n随着 $|Y|$ 增大，$\\chi(Y)$ 是否一致趋于零？等价地，对每个正有理数 $\\varepsilon$，是否存在自然数 $N$，使得每个满足 $|Y|\\ge N$ 的非空有限交半格 $Y$ 都有 $\\chi(Y)<\\varepsilon$？",
+          "title": "有限半格的 DSC 系数是否一致趋于零（Barber–Ruškuc）",
+          "value": "若答案为肯定，结合定理 4.2，就能得到有限 Clifford 半群的 DSC 系数随底半格的大小增长而一致趋于零。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Callum Barber",
+          "Nik Ruškuc"
+        ],
+        "locator": "§4 (Conclusion and Further Questions), printed p. 15 and PDF p. 15, paragraph comparing Theorems 4.2 and 3.4, the clause beginning “examples seem to suggest that it converges to”.",
+        "path": "README.md",
+        "prior_credit": "Barber and Ruškuc report that examples suggest decay in §4, p. 15. Their Theorem 4.2 proves the bound $0<\\chi(S)\\le\\chi(Y)$ for finite Clifford semigroups $S$ over $Y$.",
+        "revision": "aba53a158be88d9a69180b6bad4990f25f776b94",
+        "sha256": "da7b9048ba75c633336ebc5781d7d787275f3b7e7713c627da3226a46e7f8852"
+      },
+      "state": "preparing",
+      "target_digest": "21ab540769fe0368eeaaf3e08d9d75faaf8bcb3e3f0e22ee362505431c749ed8"
+    }
+  }
 }
